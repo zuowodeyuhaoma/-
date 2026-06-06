@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物大战僵尸 - HTML5版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 开始菜单 -->
+        <div id="start-menu" class="screen active">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h1>🌻 植物大战僵尸 🧟</h1>
+                <p class="subtitle">HTML5 网页版</p>
+                <button id="btn-start" class="btn-primary">开始冒险</button>
+                <button id="btn-help" class="btn-secondary">游戏说明</button>
+            </div>
+        </div>
+
+        <!-- 帮助界面 -->
+        <div id="help-screen" class="screen">
+            <div class="menu-bg"></div>
+            <div class="menu-content help-content">
+                <h2>🎮 游戏说明</h2>
+                <div class="help-section">
+                    <h3>🌱 植物</h3>
+                    <div class="help-item"><span class="icon">🌻</span> 向日葵 - 产生阳光 (50阳光)</div>
+                    <div class="help-item"><span class="icon">🫛</span> 豌豆射手 - 发射豌豆 (100阳光)</div>
+                    <div class="help-item"><span class="icon">🧊</span> 寒冰射手 - 发射冰豌豆，减速僵尸 (150阳光)</div>
+                    <div class="help-item"><span class="icon">🥜</span> 坚果墙 - 坚固的防御墙 (50阳光)</div>
+                    <div class="help-item"><span class="icon">🍒</span> 樱桃炸弹 - 爆炸消灭周围僵尸 (150阳光)</div>
+                </div>
+                <div class="help-section">
+                    <h3>🧟 僵尸</h3>
+                    <div class="help-item"><span class="icon">🧟</span> 普通僵尸 - 基础敌人</div>
+                    <div class="help-item"><span class="icon">🧟‍♂️</span> 路障僵尸 - 更耐打</div>
+                    <div class="help-item"><span class="icon">🧟‍♀️</span> 铁桶僵尸 - 非常耐打</div>
+                    <div class="help-item"><span class="icon">🏃</span> 快跑僵尸 - 移动速度快</div>
+                </div>
+                <div class="help-section">
+                    <h3>⌨️ 操作</h3>
+                    <p>点击植物卡片选择，再点击草坪种植</p>
+                    <p>点击掉落的阳光收集</p>
+                    <p>阻止僵尸进入你的房子！</p>
+                </div>
+                <button id="btn-back" class="btn-secondary">返回</button>
+            </div>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div id="game-screen" class="screen">
+            <!-- 顶部信息栏 -->
+            <div id="top-bar">
+                <div id="sun-counter">
+                    <span class="sun-icon">☀️</span>
+                    <span id="sun-amount">150</span>
+                </div>
+                <div id="level-info">第 <span id="level-num">1</span> 关</div>
+                <div id="score-info">得分: <span id="score">0</span></div>
+                <button id="btn-pause">⏸️</button>
+            </div>
+
+            <!-- 植物选择栏 -->
+            <div id="plant-selector">
+                <div class="plant-card" data-plant="sunflower" data-cost="50">
+                    <div class="plant-emoji">🌻</div>
+                    <div class="plant-name">向日葵</div>
+                    <div class="plant-cost">☀️50</div>
+                </div>
+                <div class="plant-card" data-plant="peashooter" data-cost="100">
+                    <div class="plant-emoji">🫛</div>
+                    <div class="plant-name">豌豆射手</div>
+                    <div class="plant-cost">☀️100</div>
+                </div>
+                <div class="plant-card" data-plant="snowpea" data-cost="150">
+                    <div class="plant-emoji">🧊</div>
+                    <div class="plant-name">寒冰射手</div>
+                    <div class="plant-cost">☀️150</div>
+                </div>
+                <div class="plant-card" data-plant="wallnut" data-cost="50">
+                    <div class="plant-emoji">🥜</div>
+                    <div class="plant-name">坚果墙</div>
+                    <div class="plant-cost">☀️50</div>
+                </div>
+                <div class="plant-card" data-plant="cherrybomb" data-cost="150">
+                    <div class="plant-emoji">🍒</div>
+                    <div class="plant-name">樱桃炸弹</div>
+                    <div class="plant-cost">☀️150</div>
+                </div>
+            </div>
+
+            <!-- 游戏画布 -->
+            <canvas id="game-canvas" width="1000" height="600"></canvas>
+
+            <!-- 暂停菜单 -->
+            <div id="pause-menu" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2>⏸️ 暂停</h2>
+                    <button id="btn-resume" class="btn-primary">继续游戏</button>
+                    <button id="btn-restart" class="btn-secondary">重新开始</button>
+                    <button id="btn-quit" class="btn-secondary">退出到主菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="game-over-screen" class="screen">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h1 id="game-over-title">游戏结束</h1>
+                <p id="game-over-message">僵尸吃掉了你的脑子！</p>
+                <p>最终得分: <span id="final-score">0</span></p>
+                <p>存活关卡: <span id="final-level">1</span></p>
+                <button id="btn-retry" class="btn-primary">再试一次</button>
+                <button id="btn-menu" class="btn-secondary">主菜单</button>
+            </div>
+        </div>
+
+        <!-- 关卡完成界面 -->
+        <div id="level-complete-screen" class="screen">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h1>🎉 关卡完成！</h1>
+                <p>僵尸被击退了！</p>
+                <p>当前得分: <span id="level-score">0</span></p>
+                <button id="btn-next-level" class="btn-primary">下一关</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
